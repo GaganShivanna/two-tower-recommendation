@@ -1,0 +1,53 @@
+embedding_dim: 64
+num_users: 579
+num_items: 6296
+num_categories: 19
+max_history_len: 50
+user_feature_dim: 8
+item_feature_dim: 16
+training:
+  batch_size: 256
+  epochs: 12
+  learning_rate: 0.0008
+  finetune_learning_rate: 0.00015
+  temperature: 0.07
+  num_hard_negatives: 32
+  reranker_epochs: 12
+  fusion_epochs: 15
+  device: cpu
+retrieval:
+  top_k: 200
+  faiss_nlist: 256
+  faiss_nprobe: 16
+  index_path: artifacts/faiss.index
+  item_embeddings_path: artifacts/item_embeddings.npy
+  item_ids_path: artifacts/item_ids.npy
+ranking:
+  model_path: artifacts/reranker.pt
+  top_k: 20
+serving:
+  host: 0.0.0.0
+  port: 8001
+  retrieval_timeout_ms: 200
+  ranking_timeout_ms: 150
+  cache_ttl_seconds: 3600
+  fallback_item_ids:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+redis:
+  url: redis://localhost:6379/0
+  enabled: true
+mlflow:
+  tracking_uri: file:./mlruns
+  experiment_name: movielens-two-stage-recsys
+paths:
+  two_tower_checkpoint: artifacts/two_tower.pt
+  data_dir: data/processed

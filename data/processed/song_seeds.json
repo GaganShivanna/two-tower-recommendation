@@ -1,0 +1,75 @@
+{
+  "mood": {
+    "thrilling": [
+      {"title": "Time", "artist": "Hans Zimmer", "album": "Inception OST", "reason": "Epic tension — matches thrilling picks"},
+      {"title": "The Dark Knight Main Theme", "artist": "Hans Zimmer", "album": "The Dark Knight OST", "reason": "High-intensity score energy"},
+      {"title": "Cornfield Chase", "artist": "Hans Zimmer", "album": "Interstellar OST", "reason": "Building suspense and wonder"}
+    ],
+    "emotional": [
+      {"title": "Married Life", "artist": "Michael Giacchino", "album": "Up OST", "reason": "Deeply moving — pairs with emotional films"},
+      {"title": "The Meadow Picnic", "artist": "Thomas Newman", "album": "The Shawshank Redemption OST", "reason": "Gentle, heartfelt tone"},
+      {"title": "Stay Alive", "artist": "José González", "album": "The Secret Life of Walter Mitty", "reason": "Quiet, reflective mood"}
+    ],
+    "funny": [
+      {"title": "Everything Is Awesome", "artist": "Tegan and Sara", "album": "The LEGO Movie OST", "reason": "Playful — great after a comedy pick"},
+      {"title": "Hooked on a Feeling", "artist": "Blue Swede", "album": "Guardians of the Galaxy", "reason": "Upbeat, fun soundtrack vibe"},
+      {"title": "I'm a Believer", "artist": "Smash Mouth", "album": "Shrek OST", "reason": "Lighthearted sing-along energy"}
+    ],
+    "thought-provoking": [
+      {"title": "On the Nature of Daylight", "artist": "Max Richter", "album": "Arrival OST", "reason": "Contemplative — suits cerebral films"},
+      {"title": "Spiegel im Spiegel", "artist": "Arvo Pärt", "album": "Classic", "reason": "Minimal, reflective listening"},
+      {"title": "Experience", "artist": "Ludovico Einaudi", "album": "In a Time Lapse", "reason": "Thoughtful piano atmosphere"}
+    ]
+  },
+  "genre": {
+    "Action": [
+      {"title": "Immigrant Song", "artist": "Led Zeppelin", "album": "Thor: Ragnarok", "reason": "Punchy action-movie energy"},
+      {"title": "Live and Let Die", "artist": "Paul McCartney", "album": "James Bond", "reason": "Classic action flair"}
+    ],
+    "Adventure": [
+      {"title": "May It Be", "artist": "Enya", "album": "The Lord of the Rings", "reason": "Adventure fantasy atmosphere"},
+      {"title": "Hedwig's Theme", "artist": "John Williams", "album": "Harry Potter OST", "reason": "Magical adventure feel"}
+    ],
+    "Animation": [
+      {"title": "A Whole New World", "artist": "Brad Kane & Lea Salonga", "album": "Aladdin OST", "reason": "Beloved animated musical moment"},
+      {"title": "Remember Me", "artist": "Miguel", "album": "Coco OST", "reason": "Heartfelt animation soundtrack"}
+    ],
+    "Children": [
+      {"title": "You've Got a Friend in Me", "artist": "Randy Newman", "album": "Toy Story OST", "reason": "Iconic family-film song"},
+      {"title": "Under the Sea", "artist": "Samuel E. Wright", "album": "The Little Mermaid OST", "reason": "Playful kids-movie classic"}
+    ],
+    "Comedy": [
+      {"title": "Mr. Blue Sky", "artist": "Electric Light Orchestra", "album": "Guardians Vol. 2", "reason": "Feel-good comedy vibe"},
+      {"title": "Twist and Shout", "artist": "The Beatles", "album": "Ferris Bueller", "reason": "Comedy crowd-pleaser"}
+    ],
+    "Drama": [
+      {"title": "My Heart Will Go On", "artist": "Celine Dion", "album": "Titanic OST", "reason": "Drama blockbuster ballad"},
+      {"title": "City of Stars", "artist": "Ryan Gosling & Emma Stone", "album": "La La Land OST", "reason": "Modern drama musical highlight"}
+    ],
+    "Fantasy": [
+      {"title": "Concerning Hobbits", "artist": "Howard Shore", "album": "LOTR OST", "reason": "Fantasy world-building theme"},
+      {"title": "Into the West", "artist": "Annie Lennox", "album": "LOTR: ROTK OST", "reason": "Epic fantasy farewell"}
+    ],
+    "Horror": [
+      {"title": "Tubular Bells", "artist": "Mike Oldfield", "album": "The Exorcist OST", "reason": "Unsettling horror atmosphere"},
+      {"title": "The Murder", "artist": "Bernard Herrmann", "album": "Psycho OST", "reason": "Classic suspense cue"}
+    ],
+    "Romance": [
+      {"title": "Come What May", "artist": "Ewan McGregor", "album": "Moulin Rouge OST", "reason": "Romantic musical centerpiece"},
+      {"title": "Kiss from a Rose", "artist": "Seal", "album": "Batman Forever", "reason": "Romantic pop-ballad hit"}
+    ],
+    "Sci-Fi": [
+      {"title": "Also sprach Zarathustra", "artist": "Richard Strauss", "album": "2001: A Space Odyssey", "reason": "Defining sci-fi score moment"},
+      {"title": "Blade Runner Blues", "artist": "Vangelis", "album": "Blade Runner OST", "reason": "Atmospheric sci-fi sound"}
+    ],
+    "Thriller": [
+      {"title": "Main Title", "artist": "John Williams", "album": "Jaws OST", "reason": "Thriller tension classic"},
+      {"title": "Redrum", "artist": "Wendy Carlos", "album": "The Shining OST", "reason": "Eerie thriller mood"}
+    ],
+    "default": [
+      {"title": "Eye of the Tiger", "artist": "Survivor", "album": "Rocky III OST", "reason": "Popular movie anthem"},
+      {"title": "Don't You (Forget About Me)", "artist": "Simple Minds", "album": "The Breakfast Club OST", "reason": "80s movie classic"},
+      {"title": "Footloose", "artist": "Kenny Loggins", "album": "Footloose OST", "reason": "Upbeat movie singalong"}
+    ]
+  }
+}

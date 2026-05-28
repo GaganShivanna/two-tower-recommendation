@@ -1,0 +1,23 @@
+# fly launch / fly deploy
+app = "cinematch-recsys"
+primary_region = "iad"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  RECSYS_CONFIG_PATH = "configs/movielens.yaml"
+  RECSYS_PROJECT_ROOT = "/app"
+  KMP_DUPLICATE_LIB_OK = "TRUE"
+
+[http_service]
+  internal_port = 8001
+  force_https = true
+  auto_stop_machines = true
+  auto_start_machines = true
+  min_machines_running = 0
+
+[[vm]]
+  memory = "2gb"
+  cpu_kind = "shared"
+  cpus = 2

@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CineMatch — AI Movie Recommendations</title>
+  <link rel="stylesheet" href="/static/css/styles.css" />
+</head>
+<body>
+  <nav class="site-nav">
+    <a class="nav-brand" data-route="home" href="#">
+      <span>🎬</span> CineMatch
+    </a>
+    <div class="nav-links">
+      <a href="#" data-route="home">Home</a>
+      <a href="#" data-route="how">How it works</a>
+      <a href="#" data-route="discover" class="nav-cta">Get recommendations</a>
+      <span id="health-badge" class="badge">…</span>
+    </div>
+  </nav>
+
+  <!-- ========== LANDING ========== -->
+  <div id="view-home" class="view active">
+    <section class="hero container">
+      <div class="hero-pill">Powered by MovieLens · Two-Tower AI · FAISS</div>
+      <h1>Your next favorite film,<br />picked by neural magic</h1>
+      <p class="sub">
+        CineMatch learns from real movie ratings, understands what you watched lately,
+        and serves personalized picks in milliseconds — like Netflix, built for demo.
+      </p>
+      <div class="hero-actions">
+        <button type="button" class="btn btn-primary" data-route="discover">Start recommending →</button>
+        <button type="button" class="btn btn-secondary" data-route="how">See how it works</button>
+      </div>
+      <div class="film-strip" aria-hidden="true">
+        <div class="film-hole"></div><div class="film-hole"></div><div class="film-hole"></div>
+        <div class="film-hole"></div><div class="film-hole"></div><div class="film-hole"></div>
+        <div class="film-hole"></div><div class="film-hole"></div><div class="film-hole"></div>
+      </div>
+      <div class="stats-row" id="dataset-stats"></div>
+    </section>
+
+    <section class="container" style="padding-bottom:3rem">
+      <h2 class="section-title">Three steps to your watchlist</h2>
+      <p class="section-lead">No account needed — tell us what you've seen, how you feel, and let the recommender do the rest.</p>
+      <div class="arch-grid">
+        <div class="arch-card">
+          <h3>🍿 Step 1 · Recent watches</h3>
+          <p>Search real MovieLens titles you enjoyed lately (optional). Returning viewers can load their rating history.</p>
+        </div>
+        <div class="arch-card">
+          <h3>🎭 Step 2 · Mood</h3>
+          <p>Thrilling, emotional, funny, or thought-provoking — steers the catalog toward genres you crave tonight.</p>
+        </div>
+        <div class="arch-card">
+          <h3>📅 Step 3 · Era</h3>
+          <p>Classic pre-2000 gems, modern blockbusters, or no preference — filters thousands of candidates instantly.</p>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:1rem">
+        <button type="button" class="btn btn-primary" data-route="discover">Try it now</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- ========== HOW IT WORKS ========== -->
+  <div id="view-how" class="view">
+    <section class="container" style="padding:2rem 1.25rem 3rem">
+      <h1 class="section-title" style="margin-top:0">Under the hood</h1>
+      <p class="section-lead">
+        A production-style <strong>two-stage recommender</strong>: fast neural retrieval finds hundreds of candidates,
+        then a reranker picks the best. Session onboarding adds mood, era, and today's picks on top.
+      </p>
+
+      <div class="pipeline-flow">
+        <div class="flow-node">Your inputs<br/><small style="color:var(--muted)">history · session · mood</small></div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-node" style="border-color:var(--gold)">Two-Tower<br/><small style="color:var(--muted)">encode taste</small></div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-node" style="border-color:var(--teal)">FAISS ANN<br/><small style="color:var(--muted)">top 200</small></div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-node" style="border-color:var(--pink)">Reranker MLP<br/><small style="color:var(--muted)">top 12</small></div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-node" style="border-color:var(--lime)">Your picks<br/><small style="color:var(--muted)">+ why tag</small></div>
+      </div>
+
+      <div class="arch-grid">
+        <div class="arch-card">
+          <h3>🏗️ Two-Tower Model</h3>
+          <p>Separate neural networks encode <strong>users</strong> and <strong>movies</strong> into the same embedding space. Similar vectors = similar taste.</p>
+          <svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" aria-label="Two-tower diagram">
+            <rect x="10" y="30" width="120" height="120" rx="12" fill="#241535" stroke="#a78bfa" stroke-width="2"/>
+            <text x="70" y="58" fill="#fff8f0" font-size="11" text-anchor="middle" font-weight="bold">USER TOWER</text>
+            <text x="70" y="78" fill="#b8a4c9" font-size="9" text-anchor="middle">ID embedding</text>
+            <text x="70" y="92" fill="#b8a4c9" font-size="9" text-anchor="middle">History GRU</text>
+            <text x="70" y="106" fill="#b8a4c9" font-size="9" text-anchor="middle">User features</text>
+            <text x="70" y="130" fill="#f5c542" font-size="10" text-anchor="middle">→ 64-d vector</text>
+            <rect x="190" y="30" width="120" height="120" rx="12" fill="#241535" stroke="#f472b6" stroke-width="2"/>
+            <text x="250" y="58" fill="#fff8f0" font-size="11" text-anchor="middle" font-weight="bold">ITEM TOWER</text>
+            <text x="250" y="78" fill="#b8a4c9" font-size="9" text-anchor="middle">Movie ID</text>
+            <text x="250" y="92" fill="#b8a4c9" font-size="9" text-anchor="middle">Genre embed</text>
+            <text x="250" y="106" fill="#b8a4c9" font-size="9" text-anchor="middle">Movie features</text>
+            <text x="250" y="130" fill="#f5c542" font-size="10" text-anchor="middle">→ 64-d vector</text>
+            <text x="160" y="95" fill="#2dd4bf" font-size="20" text-anchor="middle">↔</text>
+            <text x="160" y="165" fill="#b8a4c9" font-size="9" text-anchor="middle">Dot product ≈ match score</text>
+          </svg>
+        </div>
+
+        <div class="arch-card">
+          <h3>⚡ FAISS Retrieval</h3>
+          <p>6,000+ movie vectors indexed for approximate nearest-neighbor search. Finds ~200 candidates in &lt;50ms — impossible to brute-force at scale.</p>
+          <svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="70" cy="90" r="28" fill="#2dd4bf" opacity="0.3"/>
+            <text x="70" y="94" fill="#fff" font-size="10" text-anchor="middle">Query</text>
+            <line x1="98" y1="90" x2="140" y2="90" stroke="#f5c542" stroke-width="2" marker-end="url(#arr)"/>
+            <rect x="145" y="40" width="160" height="100" rx="8" fill="#1a1028" stroke="#2dd4bf"/>
+            <text x="225" y="62" fill="#2dd4bf" font-size="10" text-anchor="middle">FAISS Index</text>
+            <circle cx="175" cy="85" r="6" fill="#a78bfa"/><circle cx="200" cy="75" r="6" fill="#a78bfa"/>
+            <circle cx="225" cy="95" r="6" fill="#a78bfa"/><circle cx="250" cy="80" r="6" fill="#a78bfa"/>
+            <circle cx="190" cy="110" r="6" fill="#a78bfa"/><circle cx="270" cy="105" r="6" fill="#a78bfa"/>
+            <text x="225" y="130" fill="#b8a4c9" font-size="9" text-anchor="middle">6,296 movies → top 200</text>
+            <defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="#f5c542"/></marker></defs>
+          </svg>
+        </div>
+
+        <div class="arch-card">
+          <h3>🎯 Reranking MLP</h3>
+          <p>A lightweight neural network rescores the top 200 using richer signals: user features, movie features, and retrieval score — final ordering matters most.</p>
+          <svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg">
+            <rect x="20" y="50" width="80" height="80" rx="8" fill="#241535" stroke="#f472b6"/>
+            <text x="60" y="85" fill="#fff" font-size="9" text-anchor="middle">200</text>
+            <text x="60" y="98" fill="#b8a4c9" font-size="8" text-anchor="middle">candidates</text>
+            <text x="130" y="95" fill="#f5c542" font-size="18">→</text>
+            <rect x="150" y="35" width="60" height="110" rx="8" fill="#2a1f3d" stroke="#f472b6"/>
+            <text x="180" y="70" fill="#fff" font-size="8" text-anchor="middle">MLP</text>
+            <text x="180" y="85" fill="#b8a4c9" font-size="7" text-anchor="middle">128→64→1</text>
+            <text x="240" y="95" fill="#f5c542" font-size="18">→</text>
+            <rect x="260" y="55" width="50" height="70" rx="8" fill="#14532d" stroke="#4ade80"/>
+            <text x="285" y="90" fill="#fff" font-size="9" text-anchor="middle">Top</text>
+            <text x="285" y="103" fill="#fff" font-size="9" text-anchor="middle">12</text>
+          </svg>
+        </div>
+
+        <div class="arch-card">
+          <h3>🎬 Session fusion</h3>
+          <p>Pick 1–3 movies today → their embeddings are mean-pooled into a session vector, concatenated with your history embedding, then fed to FAISS.</p>
+          <svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg">
+            <rect x="15" y="70" width="70" height="40" rx="6" fill="#0c4a6e" stroke="#38bdf8"/>
+            <text x="50" y="95" fill="#fff" font-size="8" text-anchor="middle">Session</text>
+            <text x="110" y="95" fill="#fff" font-size="14">+</text>
+            <rect x="125" y="70" width="70" height="40" rx="6" fill="#4c1d95" stroke="#c4b5fd"/>
+            <text x="160" y="95" fill="#fff" font-size="8" text-anchor="middle">History</text>
+            <text x="210" y="95" fill="#fff" font-size="14">→</text>
+            <rect x="225" y="65" width="80" height="50" rx="6" fill="#241535" stroke="#f5c542"/>
+            <text x="265" y="88" fill="#f5c542" font-size="8" text-anchor="middle">Fused</text>
+            <text x="265" y="102" fill="#b8a4c9" font-size="8" text-anchor="middle">query vector</text>
+            <text x="160" y="155" fill="#b8a4c9" font-size="9" text-anchor="middle">Fresh start? Mood + era filter FAISS instead</text>
+          </svg>
+        </div>
+      </div>
+
+      <h2 class="section-title">Why each movie?</h2>
+      <p class="section-lead">Every result card shows a tag explaining the primary signal.</p>
+      <div class="tag-legend">
+        <div class="legend-item"><span class="legend-dot session"></span> Session — similar to movies you picked today</div>
+        <div class="legend-item"><span class="legend-dot history"></span> History — aligns with your MovieLens profile</div>
+        <div class="legend-item"><span class="legend-dot pref"></span> Preferences — matches mood &amp; era filters</div>
+      </div>
+
+      <div style="text-align:center;margin-top:2rem">
+        <button type="button" class="btn btn-primary" data-route="discover">Get my recommendations →</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- ========== DISCOVER / ONBOARDING ========== -->
+  <div id="view-discover" class="view">
+    <main class="container-narrow" style="padding:1.5rem 0 3rem">
+      <div style="text-align:center;margin-bottom:0.5rem">
+        <h1 style="font-family:Space Grotesk,sans-serif;font-size:1.5rem">Build your taste profile</h1>
+        <p style="color:var(--muted);font-size:0.9rem">3 quick steps — then we run the AI pipeline</p>
+      </div>
+
+      <div class="progress">
+        <div class="progress-dot active" id="dot-1"></div>
+        <div class="progress-dot" id="dot-2"></div>
+        <div class="progress-dot" id="dot-3"></div>
+      </div>
+
+      <section class="step active" id="step-1">
+        <div class="card">
+          <h2>Step 1 · Recent watches</h2>
+          <p class="lead">Have you watched anything good lately?</p>
+          <div class="explain-box">
+            <strong>This is input, not output.</strong> You're telling us what you enjoyed recently.
+            The AI blends this with your profile (if you have one) before recommending <em>new</em> titles.
+          </div>
+          <label style="font-size:0.8rem;color:var(--muted);display:block;margin-bottom:0.35rem">
+            Returning viewer? Enter your MovieLens ID (optional)
+          </label>
+          <input type="number" id="user-id" min="0" placeholder="e.g. 42 — leave blank if new" />
+          <div class="choice-row" style="margin-top:1rem">
+            <button type="button" class="btn btn-secondary" id="btn-watched-yes">Yes, pick movies</button>
+            <button type="button" class="btn btn-ghost" id="btn-watched-no">Skip — fresh start →</button>
+          </div>
+          <p class="step-hint" id="step-1-hint" aria-live="polite"></p>
+          <div id="search-panel" style="display:none;margin-top:1rem">
+            <label style="font-size:0.8rem;color:var(--muted)">Search & pick 1–3 titles</label>
+            <input type="text" id="movie-search" placeholder="Try Inception, Toy Story, Matrix…" autocomplete="off" style="margin-top:0.35rem" />
+            <div class="search-results" id="search-results"></div>
+            <div class="chips" id="selected-movies"></div>
+          </div>
+          <div class="step-nav">
+            <span></span>
+            <button type="button" class="btn btn-primary" id="next-1" disabled>Continue →</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="step" id="step-2">
+        <div class="card">
+          <h2>Step 2 · Mood</h2>
+          <p class="lead">What vibe are you going for tonight?</p>
+          <div class="option-grid" id="mood-options"></div>
+          <div class="step-nav">
+            <button type="button" class="btn btn-ghost" id="back-2">← Back</button>
+            <button type="button" class="btn btn-primary" id="next-2" disabled>Continue →</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="step" id="step-3">
+        <div class="card">
+          <h2>Step 3 · Era</h2>
+          <p class="lead">Classic cinema or modern releases?</p>
+          <div class="option-grid" id="era-options"></div>
+          <div class="step-nav">
+            <button type="button" class="btn btn-ghost" id="back-3">← Back</button>
+            <button type="button" class="btn btn-primary" id="submit-onboarding">🎬 Get my picks</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ========== RESULTS ========== -->
+  <div id="view-results" class="view">
+    <section class="container">
+      <div class="results-hero">
+        <h1>🎉 Your curated watchlist</h1>
+        <p style="color:var(--muted)">Personalized by two-tower retrieval + reranking</p>
+      </div>
+      <div class="prefs-recap" id="prefs-recap"></div>
+      <div class="summary-bar" id="results-summary"></div>
+      <div class="share-box" id="share-link-box"></div>
+      <p class="pick-hint">Tap movies you plan to watch, then discover matching songs.</p>
+      <div class="results-grid" id="results-grid"></div>
+      <section class="songs-panel" id="songs-panel" hidden>
+        <div class="songs-panel-header">
+          <h2>🎵 Songs you might like</h2>
+          <p id="songs-panel-subtitle" class="songs-subtitle">Based on your selected movies</p>
+        </div>
+        <div id="songs-list" class="songs-list"></div>
+      </section>
+      <div class="results-actions">
+        <button type="button" class="btn btn-primary" id="start-over">New search</button>
+        <button type="button" class="btn btn-secondary" id="back-to-discover">Adjust preferences</button>
+        <button type="button" class="btn btn-ghost" data-route="how">How it works</button>
+      </div>
+    </section>
+  </div>
+
+  <footer class="site-footer">
+    CineMatch · MovieLens data · PyTorch two-tower · FAISS · FastAPI ·
+    <a href="/docs" target="_blank">API docs</a>
+  </footer>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
