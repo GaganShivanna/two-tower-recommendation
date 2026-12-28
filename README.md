@@ -1,19 +1,48 @@
 # Two-Stage Recommendation System
 
-Production-style personalized product recommendations using **neural retrieval** (two-tower + FAISS ANN) and **lightweight reranking**, with FastAPI serving, Redis caching, PySpark preprocessing, MLflow tracking, and Prometheus/Grafana monitoring.
+Production-style personalized movie recommendations using **neural retrieval** (two-tower + FAISS ANN) and **lightweight reranking**, with FastAPI serving, Redis caching, PySpark preprocessing, MLflow tracking, and Prometheus/Grafana monitoring.
 
 ## Architecture
 
 ```mermaid
-flowchart LR
-    Client --> API[FastAPI]
-    API --> Cache[(Redis)]
-    API --> Retrieval[Retrieval Service]
-    Retrieval --> UserTower[User Tower]
-    Retrieval --> FAISS[FAISS ANN Index]
-    API --> Ranking[Ranking Service]
-    Ranking --> Reranker[MLP Reranker]
-    API --> Metrics[Prometheus]
+flowchart TB
+    client["Web UI or API client"] --> api["FastAPI"]
+    api <-->|"cached responses"| redis[("Redis")]
+    api -.->|"/metrics"| monitoring["Prometheus<br/>and Grafana"]
+    api --> session
+    subgraph engine["Recommendation engine"]
+        session["Session recommender<br/>history, recent picks,<br/>mood and era"]
+        session --> tower["User tower<br/>plus session fusion"]
+        tower --> faiss[("FAISS index<br/>nearest movies")]
+        faiss --> reranker["MLP reranker"]
+        reranker --> rules["Preference boost,<br/>drop seen, mix genres"]
+    end
+
+    classDef own fill:#dbeafe,stroke:#2563eb,color:#0f172a
+    classDef other fill:#f1f5f9,stroke:#64748b,color:#0f172a
+    class session,tower,faiss,reranker,rules own
+    class client,api,redis,monitoring other
+    style engine fill:transparent,stroke:#2563eb
+```
+
+Blue is the recommendation engine. New visitors with no history skip the user
+tower and reranker: their mood and era search the index directly. If the models
+aren't loaded, the API returns a fixed fallback list.
+
+### Training pipeline
+
+```mermaid
+flowchart TB
+    data["MovieLens ratings<br/>or generated sample data"] --> train["Train two towers<br/>InfoNCE, hard negatives"]
+    train --> items["Encode every movie"] --> index["Build FAISS index"]
+    data --> rerank["Train the reranker"]
+    train --> fusion["Train session fusion"]
+    index & rerank & fusion --> artifacts[("artifacts/<br/>loaded by the API")]
+
+    classDef own fill:#dbeafe,stroke:#2563eb,color:#0f172a
+    classDef other fill:#f1f5f9,stroke:#64748b,color:#0f172a
+    class train,items,index,rerank,fusion own
+    class data,artifacts other
 ```
 
 | Stage | Component | Purpose |
@@ -27,7 +56,7 @@ flowchart LR
 ## Quick Start
 
 ```bash
-cd two-stage-recsys
+cd two-tower-recommendation
 python -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"
 
@@ -102,7 +131,7 @@ Metrics improve after sufficient training (`make train-movielens`); inspect resu
 ## Project Layout
 
 ```
-two-stage-recsys/
+two-tower-recommendation/
 ├── configs/default.yaml      # Model & serving configuration
 ├── src/recsys/
 │   ├── models/               # Two-tower, InfoNCE, reranker
